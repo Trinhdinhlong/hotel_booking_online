@@ -1,0 +1,87 @@
+# AUTH API
+
+## Đăng ký tài khoản
+POST /api/auth/register
+
+### Input (JSON)
+{
+  "username": "user1",
+  "email": "user1@example.com",
+  "password": "123456",
+  "fullname": "Nguyen Van A",
+  "dateofbirth": "1990-01-01",
+  "phonenumber": "0901234567",
+  "address": "Hà Nội",
+  "roleid": 3
+}
+
+### Output (JSON)
+{
+  "status": 201,
+  "message": "Đăng ký thành công! Vui lòng đăng nhập để tiếp tục.",
+  "data": {
+    "user": {
+      "id": 4,
+      "username": "user1",
+      "email": "user1@example.com",
+      "roleid": 3,
+      "role_name": "user"
+    }
+  }
+}
+
+---
+
+## Đăng nhập
+POST /api/auth/login
+
+### Input (JSON)
+{
+  "username": "user1",
+  "password": "123456"
+}
+
+### Output (JSON)
+{
+  "status": 200,
+  "message": "Đăng nhập thành công",
+  "data": {
+    "user": { ...user info... },
+    "token": "JWT_TOKEN"
+  }
+}
+
+---
+
+## Lấy thông tin profile
+GET /api/auth/profile
+Headers: Authorization: Bearer <token>
+
+### Output (JSON)
+{
+  "status": 200,
+  "message": "Lấy thông tin người dùng thành công",
+  "data": {
+    "user": { ... },
+    "customer": { ... },
+    "points": { ... }
+  }
+}
+
+---
+
+## Đổi mật khẩu
+POST /api/auth/change-password
+Headers: Authorization: Bearer <token>
+
+### Input (JSON)
+{
+  "currentPassword": "123456",
+  "newPassword": "654321"
+}
+
+### Output (JSON)
+{
+  "status": 200,
+  "message": "Đổi mật khẩu thành công"
+}

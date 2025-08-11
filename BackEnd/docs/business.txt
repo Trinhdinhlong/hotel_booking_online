@@ -1,0 +1,225 @@
+# BUSINESS API
+
+Tất cả các API yêu cầu đăng nhập và role business.
+
+---
+
+## 1. Dashboard business
+GET /api/business/dashboard
+
+### Output
+{
+  "status": 200,
+  "message": "Lấy dashboard business thành công",
+  "data": { ... }
+}
+
+---
+
+## 2. Lấy danh sách khách sạn của bạn
+GET http://localhost:3000/api/business/hotels?page=1&limit=10
+
+### Output
+{
+  "status": 200,
+  "message": "Lấy danh sách khách sạn thành công",
+  "data": {
+    "hotels": [ ... ],
+    "pagination": { ... }
+  }
+}
+
+---
+
+## 3. Tạo khách sạn mới
+POST http://localhost:3000/api/business/hotels
+Headers: Authorization: Bearer <token>
+Body: form-data (name, address, description, start_checkin, end_checkin, start_checkout, end_checkout, link, utilities[], images[])
+
+### Output
+{
+  "status": 201,
+  "message": "Tạo khách sạn mới thành công",
+  "data": { ... }
+}
+
+---
+
+## 4. Cập nhật khách sạn
+PUT http://localhost:3000/api/business/hotels/:hotelId
+Body: JSON hoặc form-data (các trường cần cập nhật)
+
+### Output
+{
+  "status": 200,
+  "message": "Cập nhật khách sạn thành công",
+  "data": { ... }
+}
+
+---
+
+## 5. Xóa khách sạn
+DELETE /api/business/hotels/:hotelId
+
+### Output
+{
+  "status": 200,
+  "message": "Xóa khách sạn thành công"
+}
+
+---
+
+## 6. Thêm ảnh cho khách sạn
+POST http://localhost:3000/api/business/hotels/:hotelId/images
+Body: form-data (images[])
+
+### Output
+{
+  "status": 201,
+  "message": "Upload ảnh thành công",
+  "data": { ... }
+}
+
+---
+
+## 7. Xóa ảnh khách sạn
+DELETE http://localhost:3000/api/business/hotels/images/:imageId
+
+### Output
+{
+  "status": 200,
+  "message": "Xóa ảnh thành công"
+}
+
+---
+
+## 8. Thêm tiện ích cho khách sạn
+POST http://localhost:3000/api/business/hotels/:hotelId/utilities
+Body: { "utilityId": 1 }
+
+### Output
+{
+  "status": 200,
+  "message": "Thêm tiện ích thành công",
+  "data": { ... }
+}
+
+---
+
+## 9. Xóa tiện ích khách sạn
+DELETE http://localhost:3000/api/business/hotels/:hotelId/utilities/:utilityId
+
+### Output
+{
+  "status": 200,
+  "message": "Xóa tiện ích thành công"
+}
+
+---
+
+## 10. Lấy danh sách phòng của khách sạn
+GET http://localhost:3000/api/business/hotels/:hotelId/rooms?page=1&limit=10
+
+### Output
+{
+  "status": 200,
+  "message": "Lấy danh sách phòng thành công",
+  "data": {
+    "rooms": [ ... ],
+    "pagination": { ... }
+  }
+}
+
+---
+
+## 11. Thêm phòng cho khách sạn
+POST http://localhost:3000/api/business/hotels/:hotelId/rooms
+Body: JSON
+{
+  "name": "Phòng Đơn",
+  "qualitypeople": 2,
+  "price": 500000
+}
+
+### Output
+{
+  "status": 201,
+  "message": "Tạo phòng mới thành công",
+  "data": { ... }
+}
+
+---
+
+## 12. Cập nhật phòng
+PUT http://localhost:3000/api/business/rooms/:roomId
+Body: JSON (các trường cần cập nhật)
+
+### Output
+{
+  "status": 200,
+  "message": "Cập nhật phòng thành công",
+  "data": { ... }
+}
+
+---
+
+## 13. Xóa phòng
+DELETE http://localhost:3000/api/business/rooms/:roomId
+
+### Output
+{
+  "status": 200,
+  "message": "Xóa phòng thành công"
+}
+
+---
+
+## 14. Lấy danh sách đặt phòng của khách sạn
+GET http://localhost:3000/api/business/hotels/:hotelId/bookings?page=1&limit=10
+
+### Output
+{
+  "status": 200,
+  "message": "Lấy danh sách đặt phòng thành công",
+  "data": {
+    "bookings": [ ... ],
+    "pagination": { ... }
+  }
+}
+
+---
+
+## 15. Lấy chi tiết đặt phòng
+GET /api/business/bookings/:bookingId
+
+### Output
+{
+  "status": 200,
+  "message": "Lấy chi tiết đặt phòng thành công",
+  "data": { ... }
+}
+
+---
+
+## 16. Cập nhật trạng thái đặt phòng
+PUT /api/business/bookings/:bookingId/status
+Body: { "status": "completed" }
+
+### Output
+{
+  "status": 200,
+  "message": "Cập nhật trạng thái đặt phòng thành công",
+  "data": { ... }
+}
+
+---
+
+## 17. Lấy thống kê đặt phòng khách sạn
+GET /api/business/hotels/:hotelId/stats
+
+### Output
+{
+  "status": 200,
+  "message": "Lấy thống kê thành công",
+  "data": { ... }
+}

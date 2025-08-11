@@ -1,0 +1,174 @@
+# PUBLIC API
+
+Các API công khai, không cần đăng nhập.
+
+---
+
+## 1. Lấy danh sách khách sạn đã duyệt
+GET /api/public/hotels?page=1&limit=10
+
+### Output
+{
+  "status": 200,
+  "message": "Lấy danh sách khách sạn thành công",
+  "data": {
+    "hotels": [ ... ],
+    "pagination": { ... }
+  }
+}
+
+---
+
+## 2. Tìm kiếm khách sạn
+GET /api/public/hotels/search?q=Hà Nội&page=1&limit=10
+
+### Output
+{
+  "status": 200,
+  "message": "Tìm kiếm khách sạn thành công",
+  "data": {
+    "hotels": [ ... ],
+    "pagination": { ... }
+  }
+}
+
+---
+
+## 3. Lọc khách sạn
+POST /api/public/hotels/filter
+Body (JSON):
+{
+  "address": "Hà Nội",
+  "startDate": "2024-07-01",
+  "endDate": "2024-07-03",
+  "numGuests": 2
+}
+
+### Output
+{
+  "status": 200,
+  "message": "Lọc khách sạn thành công",
+  "data": {
+    "hotels": [ ... ],
+    "pagination": { ... }
+  }
+}
+
+---
+
+## 4. Lấy chi tiết khách sạn
+GET /api/public/hotels/:hotelId
+
+### Output
+{
+  "status": 200,
+  "message": "Lấy thông tin khách sạn thành công",
+  "data": { ... }
+}
+
+---
+
+## 5. Lấy đánh giá khách sạn
+GET /api/public/hotels/:hotelId/reviews?page=1&limit=10
+
+### Output
+{
+  "status": 200,
+  "message": "Lấy đánh giá thành công",
+  "data": {
+    "reviews": [ ... ],
+    "pagination": { ... }
+  }
+}
+
+---
+
+## 6. Lấy danh sách phòng của khách sạn
+GET /api/public/hotels/:hotelId/rooms?page=1&limit=10
+
+### Output
+{
+  "status": 200,
+  "message": "Lấy danh sách phòng thành công",
+  "data": {
+    "rooms": [ ... ],
+    "pagination": { ... }
+  }
+}
+
+---
+
+## 7. Lấy chi tiết phòng
+GET /api/public/rooms/:roomId
+
+### Output
+{
+  "status": 200,
+  "message": "Lấy thông tin phòng thành công",
+  "data": { ... }
+}
+
+---
+
+## 8. Lấy tất cả tiện ích
+GET /api/public/utilities
+
+### Output
+{
+  "status": 200,
+  "message": "Lấy danh sách tiện ích thành công",
+  "data": {
+    "utilities": [ ... ]
+  }
+}
+
+---
+
+## 9. Tìm phòng theo địa chỉ
+GET /api/public/search/address?address=Quận 1, TP.HCM&page=1&limit=10
+
+### Output
+{
+  "status": 200,
+  "message": "Tìm kiếm phòng thành công",
+  "data": {
+    "rooms": [ ... ],
+    "pagination": { ... }
+  }
+}
+
+---
+
+## 10. Lấy điểm đến phổ biến
+GET /api/public/destinations
+
+### Output
+{
+  "message": "Popular destinations",
+  "data": [
+    { "name": "Hà Nội", "hotels_count": 150 },
+    { "name": "TP. Hồ Chí Minh", "hotels_count": 200 },
+    { "name": "Đà Nẵng", "hotels_count": 80 },
+    { "name": "Nha Trang", "hotels_count": 60 },
+    { "name": "Đà Lạt", "hotels_count": 45 }
+  ]
+}
+
+---
+
+  ## 11. Lấy tiện ích khách sạn (deprecated)
+  GET /api/public/amenities
+
+  ### Output
+  {
+    "message": "Hotel amenities - This endpoint is deprecated, use /utilities instead",
+    "data": [
+      { "name": "WiFi miễn phí", "type": "amenity" },
+      { "name": "Hồ bơi", "type": "facility" },
+      { "name": "Spa", "type": "service" },
+      { "name": "Nhà hàng", "type": "dining" },
+      { "name": "Phòng gym", "type": "facility" },
+      { "name": "Bãi đỗ xe", "type": "facility" },
+      { "name": "Dịch vụ phòng", "type": "service" }
+    ]
+  }

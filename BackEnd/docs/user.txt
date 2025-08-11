@@ -1,0 +1,218 @@
+# USER API
+
+Tất cả các API yêu cầu đăng nhập (Bearer token).
+
+---
+
+## 1. Dashboard người dùng
+GET /api/user/dashboard
+
+### Output
+{
+  "status": 200,
+  "message": "Lấy dashboard user thành công",
+  "data": { ... }
+}
+
+---
+
+## 2. Cập nhật thông tin cá nhân
+PUT /api/user/profile
+Headers: Authorization: Bearer <token>
+Body: form-data (fullname, dateofbirth, phonenumber, address, image)
+
+### Output
+{
+  "status": 200,
+  "message": "Cập nhật thông tin cá nhân thành công",
+  "data": { "customer": { ... } }
+}
+
+---
+
+## 3. Xóa ảnh đại diện
+DELETE /api/user/profile/image
+
+### Output
+{
+  "status": 200,
+  "message": "Xóa ảnh đại diện thành công"
+}
+
+---
+
+## 4. Lấy danh sách đặt phòng của bạn
+GET /api/user/bookings?page=1&limit=10
+
+### Output
+{
+  "status": 200,
+  "message": "Lấy danh sách đặt phòng của bạn thành công",
+  "data": {
+    "bookings": [ ... ],
+    "pagination": { ... }
+  }
+}
+
+---
+
+## 5. Đặt phòng
+POST /api/user/bookings
+
+### Input
+{
+  "roomid": 4,
+  "roomquanlity": 1,
+  "start_date": "2024-07-01",
+  "end_date": "2024-07-03"
+}
+
+### Output
+{
+  "status": 201,
+  "message": "Đặt phòng thành công",
+  "data": { ... }
+}
+
+---
+
+## 6. Lấy chi tiết đặt phòng
+GET /api/user/bookings/:bookingId
+
+### Output
+{
+  "status": 200,
+  "message": "Lấy chi tiết đặt phòng thành công",
+  "data": { ... }
+}
+
+---
+
+## 7. Cập nhật trạng thái đặt phòng
+PUT /api/user/bookings/:bookingId/status
+
+### Input
+{
+  "status": "cancelled"
+}
+
+### Output
+{
+  "status": 200,
+  "message": "Cập nhật trạng thái đặt phòng thành công",
+  "data": { ... }
+}
+
+---
+
+## 8. Hủy đặt phòng
+DELETE /api/user/bookings/:bookingId
+
+### Output
+{
+  "status": 200,
+  "message": "Hủy đặt phòng thành công"
+}
+
+---
+
+## 9. Lấy điểm hiện tại
+GET /api/user/points
+
+### Output
+{
+  "status": 200,
+  "message": "Lấy thông tin điểm thành công",
+  "data": { ... }
+}
+
+---
+
+## 10. Lấy lịch sử điểm
+GET /api/user/points/history
+
+### Output
+{
+  "status": 200,
+  "message": "Lấy lịch sử điểm thành công",
+  "data": { ... }
+}
+
+---
+
+## 11. Sử dụng điểm
+POST /api/user/points/use
+
+### Input
+{
+  "points": 50,
+  "reason": "Đổi quà"
+}
+
+### Output
+{
+  "status": 200,
+  "message": "Sử dụng điểm thành công",
+  "data": { ... }
+}
+
+---
+
+## 12. Lấy đánh giá của bạn
+GET /api/user/reviews
+
+### Output
+{
+  "status": 200,
+  "message": "Lấy đánh giá thành công",
+  "data": {
+    "reviews": [ ... ]
+  }
+}
+
+---
+
+## 13. Đánh giá khách sạn
+POST /api/user/hotels/:hotelId/reviews
+
+### Input
+{
+  "rating": 5,
+  "comment": "Rất tốt!"
+}
+
+### Output
+{
+  "status": 201,
+  "message": "Tạo đánh giá thành công",
+  "data": { ... }
+}
+
+---
+
+## 14. Sửa đánh giá
+PUT /api/user/reviews/:reviewId
+
+### Input
+{
+  "rating": 4,
+  "comment": "Khá tốt"
+}
+
+### Output
+{
+  "status": 200,
+  "message": "Cập nhật đánh giá thành công",
+  "data": { ... }
+}
+
+---
+
+## 15. Xóa đánh giá
+DELETE /api/user/reviews/:reviewId
+
+### Output
+{
+  "status": 200,
+  "message": "Xóa đánh giá thành công"
+}

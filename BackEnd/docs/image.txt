@@ -1,0 +1,43 @@
+# IMAGE API
+
+Các API truy cập hình ảnh, yêu cầu đăng nhập (Bearer token).
+
+---
+
+## 1. Lấy ảnh khách sạn
+GET /api/image/hotels/:filename
+Headers: Authorization: Bearer <token>
+
+### Output
+Trả về file ảnh (image/jpeg, image/png, ...).
+Nếu không có quyền hoặc không tồn tại: trả về lỗi 403 hoặc 404.
+
+---
+
+## 2. Lấy ảnh đại diện user
+GET /api/image/users/:filename
+Headers: Authorization: Bearer <token>
+
+### Output
+Trả về file ảnh (image/jpeg, image/png, ...).
+Nếu không có quyền hoặc không tồn tại: trả về lỗi 403 hoặc 404.
+
+---
+
+## 3. Lấy metadata ảnh
+GET /api/image/info/:type/:filename
+Headers: Authorization: Bearer <token>
+
+### Output (JSON)
+{
+  "status": 200,
+  "message": "Lấy thông tin ảnh thành công",
+  "data": {
+    "filename": "abc.jpg",
+    "size": 123456,
+    "mimetype": "image/jpeg",
+    "width": 800,
+    "height": 600,
+    ...
+  }
+}

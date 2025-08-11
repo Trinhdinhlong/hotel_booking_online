@@ -1,0 +1,96 @@
+# ADMIN API
+
+Tất cả các API yêu cầu đăng nhập và role admin.
+
+---
+
+## 1. Dashboard admin
+GET /api/admin/dashboard
+
+### Output
+{
+  "status": 200,
+  "message": "Lấy dashboard admin thành công",
+  "data": { ... }
+}
+
+---
+
+## 2. Quản lý người dùng
+
+### Lấy tất cả người dùng
+GET /api/admin/users?page=1&limit=10
+
+### Lấy người dùng theo role
+GET /api/admin/users/role/:roleId
+
+### Lấy chi tiết người dùng
+GET /api/admin/users/:userId
+
+### Cập nhật trạng thái người dùng (khóa/mở)
+PUT /api/admin/users/:userId/status
+Body: { "active": true }
+
+### Cập nhật quyền người dùng
+PUT /api/admin/users/:userId/role
+Body: { "roleid": 2 }
+
+### Cộng điểm cho user
+POST /api/admin/users/:userId/points
+Body: { "points": 100, "reason": "Thưởng" }
+
+### Output mẫu
+{
+  "status": 200,
+  "message": "Thao tác thành công",
+  "data": { ... }
+}
+
+---
+
+## 3. Quản lý khách sạn
+
+### Lấy tất cả khách sạn
+GET /api/admin/hotels?page=1&limit=10
+
+### Cập nhật khách sạn
+PUT /api/admin/hotels/:hotelId
+Body: { ... }
+
+### Xóa khách sạn
+DELETE /api/admin/hotels/:hotelId
+
+### Lấy thống kê đặt phòng khách sạn
+GET /api/admin/hotels/:hotelId/stats
+
+### Duyệt khách sạn
+PUT /api/admin/hotels/:hotelId/approve
+Body: { "status": "approved" }
+
+### Output mẫu
+{
+  "status": 200,
+  "message": "Thao tác thành công",
+  "data": { ... }
+}
+
+---
+
+## 4. Quản lý đặt phòng
+
+### Lấy tất cả booking
+GET /api/admin/bookings?page=1&limit=10
+
+### Tạo booking mới
+POST /api/admin/bookings
+Body: { ... }
+
+### Hủy booking
+DELETE /api/admin/bookings/:bookingId
+
+### Output mẫu
+{
+  "status": 200,
+  "message": "Thao tác thành công",
+  "data": { ... }
+}
